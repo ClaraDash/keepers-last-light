@@ -1,0 +1,1 @@
+{"note":"Screenshot staging only: each ?shot= scene is the real game code with a frozen clock and a fixed world state.","scenes":[{"file":"1-start.jpg","name":"start","url":"index.html?shot=start"},{"file":"2-play.jpg","name":"play","url":"index.html?shot=play"},{"file":"3-end.jpg","name":"end","url":"index.html?shot=end"}],"size":{"height":800,"width":1280}}

@@ -1,0 +1,54 @@
+/* The Keeper's Last Light — page chrome around the game canvas. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0d0f22;
+  color: #f5ecd7;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.stage {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 6px 20px 10px;
+  text-align: center;
+}
+
+h1 {
+  margin: 2px 0 4px;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: #ffcf6e;
+}
+
+.tagline {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-style: italic;
+  color: #b9b3a3;
+}
+
+canvas {
+  display: block;
+  /* Keep the whole 1280x800 canvas inside an 800px-tall window, so the
+     dialogue bar and inventory strip are never below the fold. */
+  width: min(100%, calc((100vh - 110px) * 1.6));
+  height: auto;
+  margin: 0 auto;
+  border: 2px solid #4a4a66;
+  border-radius: 10px;
+  background: #171a2e;
+  outline: none;
+}
+
+canvas:focus-visible {
+  border-color: #ffcf6e;
+}
+
+.help {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: #b9b3a3;
+}
