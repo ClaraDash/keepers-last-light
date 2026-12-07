@@ -52,9 +52,14 @@ function copyTree(src: string, dst: string): void {
 }
 
 function main(): void {
-  rmSync(out, { recursive: true, force: true });
+  // Never rm/chmod the output root itself: in the sandbox /output is a
+  // root-owned mount point and this program runs as an unprivileged user,
+  // so deleting or re-permissioning it fails (EACCES/EPERM) and exits 1.
+  // Clear only the entries inside it, then write fresh content.
   mkdirSync(out, { recursive: true });
-  chmodSync(out, 0o755);
+  for (const entry of readdirSync(out, { withFileTypes: true })) {
+    rmSync(join(out, entry.name), { recursive: true, force: true });
+  }
   copyTree(join(here, 'game'), join(out, 'game'));
   copyTree(join(here, 'screenshots'), join(out, 'screenshots'));
   try {
